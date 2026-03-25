@@ -6,9 +6,12 @@
     <body>
         <h1> This is my URL Shortener</h1>
         <p>We'll use it to shorten URLs!</p>
-        <form method="POST" action="/shorten">
+        <form method="POST" action="/">
             <input type="text" name="url" placeholder="Enter URL to shorten" required>
             <button type="submit">Shorten</button>
         </form>
+        {% if shorten_url %}
+            <p>Shortened URL: <a href="{{ shorten_url }}">{{ shorten_url }}</a></p>
+        {% endif %}
     </body>
 </html>
